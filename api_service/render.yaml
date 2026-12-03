@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: ghostgrid-api
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: GHOSTGRID_MODEL_PATH
+        value: /app/models/ghostgrid_unified_engine.joblib
+      - key: GHOSTGRID_MODEL_URL
+        sync: false
+      - key: GHOSTGRID_MODEL_TOKEN
+        sync: false
+      - key: GHOSTGRID_MODEL_SHA256
+        sync: false

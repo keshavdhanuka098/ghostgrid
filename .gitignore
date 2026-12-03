@@ -32,3 +32,7 @@ __pycache__/
 .env.*
 !.env.example
 node_modules/
+
+api_service/models/
+*.joblib
+.pytest_cache/

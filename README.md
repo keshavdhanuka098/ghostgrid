@@ -158,3 +158,22 @@ No authentication or multi-user conflict handling (last write wins); intended fo
 GhostGrid includes a separate Python-based ML workspace under `datasets/`, `ml/` and `scripts/`. It is intentionally independent of the Express API and deterministic graph simulation engine. It provides JSON/JSONL/NDJSON/CSV ingestion, graph/reference validation, reproducible graph/scenario-level train/validation/test splitting, pluggable model adapters, experiment metadata, unique checkpoints and held-out test evaluation. It does **not** ship a trained model or real-world training dataset.
 
 See [`datasets/README.md`](datasets/README.md) and [`ml/README.md`](ml/README.md) for the workflow. Dataset validation and splitting use Python's standard library. The optional scikit-learn adapter requires `pip install -r requirements-ml.txt`.
+
+
+## GhostGrid ML Prediction API
+
+FastAPI backend: `api_service/`
+
+Frontend API client: `frontend/src/lib/ghostgridApi.ts`
+
+Configure `VITE_GHOSTGRID_API_URL` with your deployed API URL.
+
+Endpoints:
+- `/health`
+- `/ready`
+- `/model-info`
+- `/predict`
+
+The trained model is hosted separately and excluded from Git.
+The prediction target is the next recorded county outage observation,
+not a fixed future time horizon.

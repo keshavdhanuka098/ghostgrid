@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+*.log
+
+# Keep large trained models out of Git
+models/
+*.joblib
+*.pkl
+
+# Local development files
+.ipynb_checkpoints/
+.DS_Store
